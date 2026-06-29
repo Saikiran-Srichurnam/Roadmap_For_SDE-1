@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAIKIRAN · Placement Roadmap (Daily Tracker)</title>
+  <!-- Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #F1F5F9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Inter', 'Poppins', sans-serif;
+      padding: 32px 16px;
+    }
+    .poster {
+      max-width: 1200px;
+      width: 100%;
+      background: #F8FAFC;
+      border-radius: 48px;
+      box-shadow: 0 20px 60px -12px rgba(0,0,0,0.10), 0 8px 24px -6px rgba(0,0,0,0.05);
+      padding: 40px 44px;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .text-blue { color:#2563EB; }
+    .text-purple { color:#7C3AED; }
+    .text-green { color:#22C55E; }
+    .text-dark { color:#0F172A; }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 36px;
+      border-bottom: 1px solid rgba(37,99,235,0.08);
+      padding-bottom: 28px;
+    }
+    .hero-left { max-width:65%; }
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 2.7rem;
+      line-height:1.1;
+      background: linear-gradient(145deg, #0F172A 0%, #2563EB 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom:6px;
+    }
+    .hero-sub {
+      font-size:1.2rem;
+      font-weight:500;
+      color:#1E293B;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:12px 18px;
+    }
+    .hero-sub span {
+      background:rgba(37,99,235,0.06);
+      padding:4px 14px 4px 12px;
+      border-radius:40px;
+      font-weight:500;
+      font-size:0.95rem;
+      border:1px solid rgba(37,99,235,0.12);
+    }
+    .hero-meta {
+      display:flex;
+      align-items:center;
+      gap:24px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    .progress-ring {
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .circular-progress {
+      width:72px; height:72px;
+      border-radius:50%;
+      background: conic-gradient(#2563EB 0% 0%, #E2E8F0 0% 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      box-shadow:0 4px 12px rgba(37,99,235,0.08);
+      transition: background 0.2s;
+    }
+    .circular-progress .inner {
+      width:58px; height:58px;
+      background:#F8FAFC;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:1.1rem;
+      color:#0F172A;
+    }
+    .badge-timeline {
+      background:#F1F5F9;
+      padding:8px 18px;
+      border-radius:60px;
+      font-weight:600;
+      font-size:0.9rem;
+      border:1px solid #E2E8F0;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    /* roadmap */
+    .roadmap { display:flex; flex-direction:column; gap:32px; margin-top:12px; padding-left:4px; }
+    .section-card {
+      background:#FFFFFF;
+      border-radius:28px;
+      padding:24px 28px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.02);
+      border:1px solid #F1F5F9;
+      position:relative;
+    }
+    .section-header {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .section-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-weight:600;
+      font-size:1.5rem;
+      color:#0F172A;
+    }
+    .section-icon {
+      font-size:1.6rem;
+      background:#F1F5F9;
+      width:44px; height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:16px;
+    }
+    .check-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px,1fr));
+      gap:8px 12px;
+      margin-top:6px;
+    }
+    .check-item {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:0.95rem;
+      color:#1E293B;
+      padding:3px 0;
+    }
+    .check-item input[type="checkbox"] {
+      width:20px; height:20px;
+      accent-color:#2563EB;
+      border-radius:6px;
+      border:1.5px solid #CBD5E1;
+      flex-shrink:0;
+      cursor:pointer;
+    }
+    .check-item label { cursor:pointer; }
+    .progress-mini {
+      margin-top:14px;
+      background:#F1F5F9;
+      border-radius:60px;
+      padding:10px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size:0.9rem;
+      color:#0F172A;
+      border:1px solid #E2E8F0;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .progress-bar-bg {
+      width:60%;
+      height:8px;
+      background:#E2E8F0;
+      border-radius:20px;
+      overflow:hidden;
+      min-width:100px;
+    }
+    .progress-fill {
+      height:100%;
+      width:0%;
+      background:#2563EB;
+      border-radius:20px;
+      transition: width 0.2s;
+    }
+    .two-col-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px 32px; }
+    .sub-section { margin-top:8px; }
+    .sub-section h4 { font-weight:600; color:#2563EB; margin-bottom:8px; font-size:1rem; }
+    .daily-schedule {
+      background:#F1F5F9;
+      border-radius:20px;
+      padding:20px 24px;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:16px 20px;
+      border:1px solid #E2E8F0;
+    }
+    .schedule-item { display:flex; align-items:center; gap:10px; font-weight:500; }
+    .schedule-item strong { font-weight:600; color:#0F172A; }
+    .success-card {
+      background:linear-gradient(145deg, #F8FAFC 0%, #EEF2FF 100%);
+      border:1px solid #2563EB20;
+      border-radius:40px;
+      padding:20px 28px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .quote {
+      text-align:center;
+      margin:28px 0 8px;
+      font-style:italic;
+      color:#475569;
+      font-weight:450;
+      font-size:1.1rem;
+      border-top:1px solid #E2E8F0;
+      padding-top:28px;
+    }
+    .roadmap .section-card::before {
+      content:'';
+      position:absolute;
+      left:-20px;
+      top:40px;
+      width:8px;
+      height:calc(100% + 28px);
+      background:#E2E8F0;
+      border-radius:20px;
+      opacity:0.4;
+    }
+    .roadmap .section-card:last-child::before { height:30px; }
+    .roadmap .section-card::after {
+      content:'●';
+      position:absolute;
+      left:-26px;
+      top:28px;
+      font-size:1.8rem;
+      color:#2563EB;
+      background:#F8FAFC;
+      padding:0 4px;
+      line-height:1;
+      text-shadow:0 0 0 3px #F8FAFC;
+    }
+    .inline-flex { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+    .mt-1 { margin-top:6px; }
+    .mt-2 { margin-top:14px; }
+    .daily-tracker-input {
+      border: none;
+      border-bottom: 2px dashed #2563EB;
+      background: transparent;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      width: 70px;
+      padding: 0 4px;
+      color: #0F172A;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .daily-tracker-input:focus {
+      border-bottom: 2px solid #2563EB;
+    }
+    .reset-btn {
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .reset-btn:hover {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+    }
+    .reset-btn:active {
+      transform: scale(0.97);
+    }
+    @media (max-width:850px) {
+      .poster { padding:28px 18px; }
+      .hero-left { max-width:100%; }
+      .hero-title { font-size:2.2rem; }
+      .two-col-grid { grid-template-columns:1fr; gap:12px; }
+      .check-grid { grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); }
+    }
+    @media print {
+      body { background:white; padding:0.2in; }
+      .poster { box-shadow:none; border:1px solid #ddd; }
+      .section-card { border:1px solid #e5e7eb; }
+    }
+  </style>
+</head>
+<body>
+<div class="poster" id="app">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-title">SAIKIRAN’S <br>SOFTWARE DEVELOPER PLACEMENT ROADMAP</div>
+      <div class="hero-sub">
+        <span>🎯 Goal: Land a MERN / Full Stack Developer</span>
+        <span>⏳ Target Timeline: 4 Months</span>
+      </div>
+      <div class="hero-meta">
+        <div class="progress-ring">
+          <div class="circular-progress" id="overallCircular" style="background: conic-gradient(#2563EB 0% 0%, #E2E8F0 0% 100%);">
+            <div class="inner" id="overallPercent">0%</div>
+          </div>
+          <span style="font-weight:500; color:#1E293B;">overall</span>
+        </div>
+        <div class="badge-timeline">📅 Week 1 · 4 months</div>
+      </div>
+    </div>
+    <div style="background:#F1F5F9; border-radius:100px; padding:8px 20px; border:1px solid #E2E8F0; font-weight:600;">#Roadmap</div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="roadmap" id="roadmapContainer">
+
+    <!-- SECTION 1: DSA -->
+    <div class="section-card" data-section="dsa">
+      <div class="section-header"><span class="section-icon">&lt;/&gt;</span><h2>DSA · Highest Priority</h2></div>
+      <div class="check-grid" data-group="dsa-topics">
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Arrays"> <label>Arrays</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Strings"> <label>Strings</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Hashing"> <label>Hashing</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Two Pointers"> <label>Two Pointers</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Sliding Window"> <label>Sliding Window</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Stack"> <label>Stack</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Queue"> <label>Queue</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Linked List"> <label>Linked List</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Binary Search"> <label>Binary Search</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Recursion"> <label>Recursion</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Trees"> <label>Trees</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="BST"> <label>BST</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Heap"> <label>Heap</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Graphs"> <label>Graphs</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Greedy"> <label>Greedy</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Dynamic Programming"> <label>Dynamic Programming</label></div>
+      </div>
+      <div class="check-grid" style="margin-top:6px;">
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Striver A2Z Sheet OR LeetCode 150"> <label>Striver A2Z Sheet OR LeetCode 150</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dsa" data-label="Solve 150 DSA Questions"> <label>Solve 150 DSA Questions</label></div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:12px; font-size:0.9rem; color:#334155;">
+        <span>📺 Take U Forward</span> <span>📺 CodeStoryWithMIK</span> <span>📺 Coder Army</span> <span>📺 Love Babbar</span>
+      </div>
+      <div class="progress-mini">
+        <span>📊 <span id="dsaProgressText">0</span> / 150 Questions Solved</span>
+        <div class="progress-bar-bg"><div class="progress-fill" id="dsaProgressFill" style="width:0%;"></div></div>
+        <span style="font-weight:500;" id="dsaPercentLabel">0%</span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: CORE CS -->
+    <div class="section-card" data-section="corecs">
+      <div class="section-header"><span class="section-icon">📚</span><h2>Core Computer Science</h2></div>
+      <div class="two-col-grid">
+        <div class="sub-section">
+          <h4>OPERATING SYSTEMS</h4>
+          <div class="check-item"><input type="checkbox" data-category="corecs" data-label="Processes & Threads"> <label>Processes & Threads</label></div>
+          <div class="check-item"><input type="checkbox" data-category="corecs" data-label="CPU Scheduling"> <label>CPU Scheduling</label></div>
+          <div class="check-item"><input type="checkbox" data-category="corecs" data-label="Deadlocks"> <label>Deadlocks</label></div>
+          <div class="check-item"><input type="checkbox" data-category="corecs" data-label="Memory Management"> <label>Memory Management</label></div>
+        </div>
+        <div class="sub-section">
+          <h4>COMPUTER NETWORKS</h4>
+          <div class="check-item"><input type="checkbox" data-category="corecs" data-label="OSI Model"> <label>OSI Model</label></div>
+          <div class="check-item"><input type="checkbox" data-category="corecs" data-label="TCP/IP"> <label>TCP/IP</label></div>
+          <div class="check-item"><input type="checkbox" data-category="corecs" data-label="HTTP/HTTPS"> <label>HTTP/HTTPS</label></div>
+          <div class="check-item"><input type="checkbox" data-category="corecs" data-label="DNS"> <label>DNS</label></div>
+        </div>
+        <div class="sub-section" style="grid-column:1/-1;">
+          <h4>DBMS</h4>
+          <div style="display:flex; flex-wrap:wrap; gap:4px 18px;">
+            <div class="check-item"><input type="checkbox" data-category="corecs" data-label="Keys"> <label>Keys</label></div>
+            <div class="check-item"><input type="checkbox" data-category="corecs" data-label="Normalization"> <label>Normalization</label></div>
+            <div class="check-item"><input type="checkbox" data-category="corecs" data-label="Joins"> <label>Joins</label></div>
+            <div class="check-item"><input type="checkbox" data-category="corecs" data-label="Transactions"> <label>Transactions</label></div>
+            <div class="check-item"><input type="checkbox" data-category="corecs" data-label="Indexing"> <label>Indexing</label></div>
+            <div class="check-item"><input type="checkbox" data-category="corecs" data-label="ACID Properties"> <label>ACID Properties</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: SQL -->
+    <div class="section-card" data-section="sql">
+      <div class="section-header"><span class="section-icon">🗄️</span><h2>SQL</h2></div>
+      <div class="check-grid" data-group="sql-topics">
+        <div class="check-item"><input type="checkbox" data-category="sql" data-label="SELECT"> <label>SELECT</label></div>
+        <div class="check-item"><input type="checkbox" data-category="sql" data-label="JOINS"> <label>JOINS</label></div>
+        <div class="check-item"><input type="checkbox" data-category="sql" data-label="GROUP BY"> <label>GROUP BY</label></div>
+        <div class="check-item"><input type="checkbox" data-category="sql" data-label="HAVING"> <label>HAVING</label></div>
+        <div class="check-item"><input type="checkbox" data-category="sql" data-label="Subqueries"> <label>Subqueries</label></div>
+        <div class="check-item"><input type="checkbox" data-category="sql" data-label="Window Functions"> <label>Window Functions</label></div>
+        <div class="check-item"><input type="checkbox" data-category="sql" data-label="CTEs"> <label>CTEs</label></div>
+      </div>
+      <div class="check-item" style="margin-top:6px;"><input type="checkbox" data-category="sql" data-label="Complete 50 LeetCode SQL Questions"> <label>Complete 50 LeetCode SQL Questions</label></div>
+      <div class="progress-mini">
+        <span>📊 <span id="sqlProgressText">0</span> / 50 Questions Solved</span>
+        <div class="progress-bar-bg"><div class="progress-fill" id="sqlProgressFill" style="width:0%;"></div></div>
+        <span style="font-weight:500;" id="sqlPercentLabel">0%</span>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Development Skills -->
+    <div class="section-card" data-section="dev">
+      <div class="section-header"><span class="section-icon">💻</span><h2>Development Skills</h2></div>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" data-category="dev" data-label="TypeScript"> <label>TypeScript</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dev" data-label="React Query"> <label>React Query</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dev" data-label="Zustand"> <label>Zustand</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dev" data-label="Docker Basics"> <label>Docker Basics</label></div>
+        <div class="check-item"><input type="checkbox" data-category="dev" data-label="GitHub Actions CI/CD"> <label>GitHub Actions CI/CD</label></div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: Projects -->
+    <div class="section-card" data-section="projects">
+      <div class="section-header"><span class="section-icon">🚀</span><h2>Projects</h2></div>
+      <div style="display:flex; flex-wrap:wrap; gap:18px 40px;">
+        <div><div class="check-item"><input type="checkbox" data-category="projects" data-label="PROJECT 1 Completed"> <label>PROJECT 1 · Completed</label></div><div style="margin-left:28px; font-weight:500;">Job Tracker SaaS</div></div>
+        <div><div class="check-item"><input type="checkbox" data-category="projects" data-label="PROJECT 2 Build & Deploy"> <label>PROJECT 2 · Build & Deploy</label></div></div>
+        <div><div class="check-item"><input type="checkbox" data-category="projects" data-label="PROJECT 3 Build & Deploy"> <label>PROJECT 3 · Build & Deploy</label></div></div>
+      </div>
+      <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px 24px;">
+        <div class="check-item"><input type="checkbox" data-category="projects" data-label="Responsive UI"> <label>Responsive UI</label></div>
+        <div class="check-item"><input type="checkbox" data-category="projects" data-label="Authentication"> <label>Authentication</label></div>
+        <div class="check-item"><input type="checkbox" data-category="projects" data-label="API Integration"> <label>API Integration</label></div>
+        <div class="check-item"><input type="checkbox" data-category="projects" data-label="Deployment"> <label>Deployment</label></div>
+        <div class="check-item"><input type="checkbox" data-category="projects" data-label="Documentation"> <label>Documentation</label></div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: Interview -->
+    <div class="section-card" data-section="interview">
+      <div class="section-header"><span class="section-icon">🎯</span><h2>Interview Preparation</h2></div>
+      <div class="check-grid">
+        <div class="check-item"><input type="checkbox" data-category="interview" data-label="JavaScript Interview Questions"> <label>JavaScript Interview Questions</label></div>
+        <div class="check-item"><input type="checkbox" data-category="interview" data-label="React Interview Questions"> <label>React Interview Questions</label></div>
+        <div class="check-item"><input type="checkbox" data-category="interview" data-label="Project Explanation Practice"> <label>Project Explanation Practice</label></div>
+        <div class="check-item"><input type="checkbox" data-category="interview" data-label="Resume Updated"> <label>Resume Updated</label></div>
+        <div class="check-item"><input type="checkbox" data-category="interview" data-label="LinkedIn Updated"> <label>LinkedIn Updated</label></div>
+        <div class="check-item"><input type="checkbox" data-category="interview" data-label="Mock Interviews"> <label>Mock Interviews</label></div>
+      </div>
+    </div>
+
+    <!-- SECTION 7: Job Applications -->
+    <div class="section-card" data-section="jobs">
+      <div class="section-header"><span class="section-icon">🏢</span><h2>Job Applications</h2></div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center;">
+        <span style="font-weight:500;">Daily Tracker: Applications Today: 
+          <input type="number" id="dailyAppsInput" class="daily-tracker-input" min="0" value="0" style="width:70px;">
+        </span>
+        <div style="display:flex; gap:6px 12px; flex-wrap:wrap;"><span class="check-item"><input type="checkbox" data-category="jobs" data-label="Apply to 10 Jobs/Week"> <label>Apply to 10 Jobs/Week</label></span></div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:10px;">
+        <span class="check-item"><input type="checkbox" data-category="jobs" data-label="Week 1"> <label>Week 1</label></span>
+        <span class="check-item"><input type="checkbox" data-category="jobs" data-label="Week 2"> <label>Week 2</label></span>
+        <span class="check-item"><input type="checkbox" data-category="jobs" data-label="Week 3"> <label>Week 3</label></span>
+        <span class="check-item"><input type="checkbox" data-category="jobs" data-label="Week 4"> <label>Week 4</label></span>
+      </div>
+      <div style="margin-top:10px; font-size:0.9rem; color:#475569;">
+        <span>📅 Total applications this week: <span id="weeklyTotalDisplay">0</span></span>
+      </div>
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="daily-schedule">
+      <div class="schedule-item"><strong>📘 DSA:</strong> 2.5 hrs</div>
+      <div class="schedule-item"><strong>📚 Core CS:</strong> 1 hr</div>
+      <div class="schedule-item"><strong>🗄️ SQL:</strong> 30 mins</div>
+      <div class="schedule-item"><strong>💻 Development:</strong> 2 hrs</div>
+    </div>
+    <div class="success-card">
+      <span style="font-weight:700; font-size:1.2rem; color:#0F172A;">🏆 PLACEMENT READY 🚀</span>
+      <span style="background:#2563EB10; padding:6px 20px; border-radius:40px; border:1px solid #2563EB20;">#Success</span>
+    </div>
+    <div class="quote">“Consistency beats intensity. Show up every day.”</div>
+    
+    <!-- Reset Button -->
+    <div style="text-align: center; margin-top: 20px;">
+      <button class="reset-btn" id="resetProgressBtn">🔄 Reset All Progress</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- STORAGE KEYS -----
+    const STORAGE_KEY = 'saikiran_roadmap_progress';
+    const DAILY_KEY = 'saikiran_daily_apps';
+
+    // ----- Load saved state -----
+    function loadSavedState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const data = JSON.parse(saved);
+          return data;
+        }
+      } catch (e) {
+        console.warn('Failed to load saved state:', e);
+      }
+      return null;
+    }
+
+    // ----- Save state -----
+    function saveState() {
+      const allCheckboxes = document.querySelectorAll('input[type="checkbox"][data-category]');
+      const state = {};
+      allCheckboxes.forEach(cb => {
+        const key = cb.dataset.category + '|' + cb.dataset.label;
+        state[key] = cb.checked;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      
+      // Save daily input
+      const dailyInput = document.getElementById('dailyAppsInput');
+      if (dailyInput) {
+        localStorage.setItem(DAILY_KEY, dailyInput.value);
+      }
+    }
+
+    // ----- Restore saved state -----
+    function restoreState() {
+      const saved = loadSavedState();
+      if (saved) {
+        const allCheckboxes = document.querySelectorAll('input[type="checkbox"][data-category]');
+        allCheckboxes.forEach(cb => {
+          const key = cb.dataset.category + '|' + cb.dataset.label;
+          if (saved.hasOwnProperty(key)) {
+            cb.checked = saved[key];
+          }
+        });
+      }
+      
+      // Restore daily input
+      const dailyInput = document.getElementById('dailyAppsInput');
+      if (dailyInput) {
+        const savedDaily = localStorage.getItem(DAILY_KEY);
+        if (savedDaily !== null) {
+          dailyInput.value = savedDaily;
+        }
+      }
+    }
+
+    // ----- helper: get all checkboxes by category -----
+    function getCheckboxesByCategory(cat) {
+      return document.querySelectorAll(`input[type="checkbox"][data-category="${cat}"]`);
+    }
+
+    // ----- update DSA progress -----
+    function updateDSA() {
+      const checks = getCheckboxesByCategory('dsa');
+      const total = checks.length;
+      let checked = 0;
+      checks.forEach(cb => { if (cb.checked) checked++; });
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+      document.getElementById('dsaProgressText').textContent = checked;
+      document.getElementById('dsaProgressFill').style.width = pct + '%';
+      document.getElementById('dsaPercentLabel').textContent = pct + '%';
+    }
+
+    // ----- update SQL progress -----
+    function updateSQL() {
+      const checks = getCheckboxesByCategory('sql');
+      const total = checks.length;
+      let checked = 0;
+      checks.forEach(cb => { if (cb.checked) checked++; });
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+      document.getElementById('sqlProgressText').textContent = checked;
+      document.getElementById('sqlProgressFill').style.width = pct + '%';
+      document.getElementById('sqlPercentLabel').textContent = pct + '%';
+    }
+
+    // ----- update overall progress -----
+    function updateOverall() {
+      const all = document.querySelectorAll('input[type="checkbox"][data-category]');
+      const total = all.length;
+      let checked = 0;
+      all.forEach(cb => { if (cb.checked) checked++; });
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+      const circle = document.getElementById('overallCircular');
+      const inner = document.getElementById('overallPercent');
+      if (circle) {
+        circle.style.background = `conic-gradient(#2563EB 0% ${pct}%, #E2E8F0 ${pct}% 100%)`;
+      }
+      if (inner) inner.textContent = pct + '%';
+    }
+
+    // ----- update weekly job total -----
+    function updateWeeklyJobs() {
+      const weekChecks = document.querySelectorAll('input[type="checkbox"][data-category="jobs"][data-label^="Week"]');
+      let weekCount = 0;
+      weekChecks.forEach(cb => { if (cb.checked) weekCount++; });
+      const dailyInput = document.getElementById('dailyAppsInput');
+      let dailyVal = parseInt(dailyInput.value, 10) || 0;
+      const total = (weekCount * 10) + dailyVal;
+      document.getElementById('weeklyTotalDisplay').textContent = total;
+    }
+
+    // ----- update all progress -----
+    function updateAllProgress() {
+      updateDSA();
+      updateSQL();
+      updateOverall();
+      updateWeeklyJobs();
+    }
+
+    // ----- attach event listeners -----
+    function attachListeners() {
+      const allCheckboxes = document.querySelectorAll('input[type="checkbox"][data-category]');
+      allCheckboxes.forEach(cb => {
+        cb.addEventListener('change', function(e) {
+          updateAllProgress();
+          saveState();
+        });
+      });
+
+      const dailyInput = document.getElementById('dailyAppsInput');
+      if (dailyInput) {
+        dailyInput.addEventListener('input', function() {
+          updateWeeklyJobs();
+          saveState();
+        });
+      }
+
+      // Reset button
+      const resetBtn = document.getElementById('resetProgressBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"][data-category]');
+            allCheckboxes.forEach(cb => { cb.checked = false; });
+            const dailyInput = document.getElementById('dailyAppsInput');
+            if (dailyInput) dailyInput.value = '0';
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(DAILY_KEY);
+            updateAllProgress();
+            saveState();
+          }
+        });
+      }
+    }
+
+    // ----- initial setup -----
+    function init() {
+      restoreState();
+      attachListeners();
+      updateAllProgress();
+    }
+
+    // Run
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      init();
+    } else {
+      document.addEventListener('DOMContentLoaded', init);
+    }
+  })();
+</script>
+</body>
+</html>
